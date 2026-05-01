@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ConvertTemperature")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+44adb6b9b599fac2bc9e8fc90237f28fd3e61f8b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3a51bac01e5f1c4482d5d9f1961dea7e6b24090c")]
 [assembly: System.Reflection.AssemblyProductAttribute("ConvertTemperature")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ConvertTemperature")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
