@@ -26,6 +26,7 @@ namespace Calculator
         private bool isOperationJustPressed = false;
         private double memory = 0;
         private string operation = "";
+        private string currentNumber = "";
 
         private void BT_Clear_Click(object sender, RoutedEventArgs e)
         {
@@ -38,7 +39,7 @@ namespace Calculator
 
         private void BT_PlusMinus_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrEmpty(TBL_ViewCalcul.Text)) return;
+            if (string.IsNullOrEmpty(currentNumber)) return;
 
             if (TBL_ViewCalcul.Text.StartsWith("-"))
                 TBL_ViewCalcul.Text = TBL_ViewCalcul.Text.Substring(1);
@@ -48,22 +49,35 @@ namespace Calculator
 
         private void BT_Percent_Click(object sender, RoutedEventArgs e)
         {
+            if (!double.TryParse(currentNumber, out double valeur)) return;
 
+            valeur /= 100;
+            currentNumber = valeur.ToString();
+            TBL_ViewCalcul.Text = currentNumber;
         }
 
         private void BT_Operation_Click(object sender, RoutedEventArgs e)
         {
             Button button = (Button)sender;
 
-            if (!isOperationJustPressed) Calcule();
+            if (!isOperationJustPressed)
+            {
+                if (string.IsNullOrEmpty(operation))
+                    TBL_Calcul.Text = TBL_ViewCalcul.Text;
+
+                Calcule();
+            }
 
             operation = button.Content.ToString();
-            isOperationJustPressed=true;
+            TBL_Calcul.Text += operation;
+            TBL_ViewCalcul.Text += operation;
+            isOperationJustPressed =true;
         }
 
         private void Calcule()
         {
-            if (!double.TryParse(TBL_ViewCalcul.Text, out double valeur)) return; // ← stoppe si pas un nombre
+            if (!double.TryParse(currentNumber, System.Globalization.NumberStyles.Any,
+        System.Globalization.CultureInfo.InvariantCulture, out double valeur)) return;
 
             if (string.IsNullOrEmpty(operation))
             {
@@ -75,13 +89,14 @@ namespace Calculator
             {
                 case "+": memory += valeur; break;
                 case "-": memory -= valeur; break;
-                case "*": memory *= valeur; break;
+                case "x": memory *= valeur; break;
                 case "/": memory /= valeur; break;
             }
 
             TBL_ViewCalcul.Text = memory.ToString();
+            currentNumber = memory.ToString();
             isOperationJustPressed = true;
-            TBL_Calcul.Text = valeur.ToString();
+            TBL_Calcul.Text += valeur.ToString();
         }
          
         private void BT_Number_Click(object sender, RoutedEventArgs e)
@@ -91,15 +106,20 @@ namespace Calculator
             if (isOperationJustPressed)
             {
                 TBL_ViewCalcul.ClearValue(TextBlock.TextProperty);
+                currentNumber = "";
                 isOperationJustPressed =false;
             }
 
+            currentNumber += button.Content.ToString();
             TBL_ViewCalcul.Text += button.Content.ToString();
         }
 
         private void BT_Remove_Click(object sender, RoutedEventArgs e)
         {
+            if (!double.TryParse(currentNumber, out double valeur)) return;
 
+            currentNumber = currentNumber.Substring(0, currentNumber.Length - 1);
+            TBL_ViewCalcul.Text = TBL_ViewCalcul.Text.Substring(0, TBL_ViewCalcul.Text.Length - 1);
         }
 
         private void BT_Result_Click(object sender, RoutedEventArgs e)
