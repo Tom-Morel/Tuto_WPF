@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ListNames")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+49120e79b72ac0f5deb8b10e1b3cdab796599adc")]
 [assembly: System.Reflection.AssemblyProductAttribute("ListNames")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ListNames")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

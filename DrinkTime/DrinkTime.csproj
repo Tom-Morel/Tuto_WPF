@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Images\cafe.png" />
+    <None Remove="Images\cafe_froid.png" />
+    <None Remove="Images\soda.png" />
+    <None Remove="Images\the.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Images\cafe.png" />
+    <Resource Include="Images\cafe_froid.png" />
+    <Resource Include="Images\soda.png" />
+    <Resource Include="Images\the.png" />
+  </ItemGroup>
+
+</Project>
